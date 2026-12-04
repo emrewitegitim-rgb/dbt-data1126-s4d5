@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: cc_parcel_product
+    description: model name added to aggregated and enriched parcel table
