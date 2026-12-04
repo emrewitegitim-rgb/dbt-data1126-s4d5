@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: circle
+    schema: raw_data_circle
+    description: circle dataset
+    tables:
+      - name: parcel_product
+        identifier: raw_cc_parcel_product	
+        description: Products inside the package with quantities
+        columns:
+          - name: ParCEL_id
+            description: primary key for the table.
+            tests:
+              - unique:
+                  arguments: 
+                    column_name: "parcel_id || '-' || model_mame"
+              - not_null
+      - name: parcel
+        identifier: raw_cc_parcel
+        description: Parcel details
+        columns:
+          - name: ParCEL_id
+            description: primary key for the table.
+            tests:
+              - unique
+              - not_null      
