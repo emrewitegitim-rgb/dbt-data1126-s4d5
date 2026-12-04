@@ -1,5 +1,13 @@
+with agg_parcel_product as (select
+  parcel_id, 
+  count(model_name) as nb_model
+  , sum(quantity) as qty
+FROM {{ ref("stg_circle__parcel_product")}}
+GROUP BY parcel_id)
+
+
 select
-    *
+    p.*
     , EXTRACT(MONTH FROM date_purchase) as month_purchase
     , CASE
         WHEN date_cancelled is not null THEN '4 - Cancelled'
@@ -15,6 +23,8 @@ select
         WHEN DATE_DIFF(date_delivery, date_purchase, DAY) > 5 THEN (DATE_DIFF(date_delivery, date_purchase, DAY) - 5 )
         ELSE null
       END as delay
---qty
---nb_model
-FROM {{ ref("stg_circle__parcel") }}
+    , pp.qty
+    , pp.nb_model
+FROM {{ ref("stg_circle__parcel") }} as p
+JOIN agg_parcel_product as pp
+    on p.parcel_id = pp.parcel_id
